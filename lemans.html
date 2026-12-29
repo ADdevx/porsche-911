@@ -24,6 +24,10 @@ button:focus-visible{outline:2px solid var(--encre);outline-offset:-3px}@media(h
 #aide{left:0;right:0;bottom:calc(var(--m) + var(--b) + 4px);text-align:center}#aide.fini{opacity:0!important}
 #rideau{position:fixed;inset:0;background:var(--encre);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .9s,visibility .9s;text-align:center;padding:24px}.pret #rideau{opacity:0;visibility:hidden}
 #rideau h1{margin:0;font:600 clamp(22px,4.4vw,34px)/1.1 "Archivo titre",Archivo,sans-serif;letter-spacing:-.015em}#barre{width:min(320px,70vw);height:3px;background:#ffffff26;border-radius:2px;overflow:hidden}.panne #barre{display:none}#pc{font-feature-settings:"tnum"}
+#choix{display:flex;flex-direction:column;align-items:center;gap:12px}#choix p{margin:0}
+#choix div{display:flex;gap:2px;padding:5px;background:var(--papier);border-radius:14px}
+#choix button{min-width:92px}#choix button:disabled{opacity:.35;cursor:default;background:none}
+#choix small{font-size:13px;color:#ffffff8c}#choix[hidden],#choix small[hidden],#rideau:not(.lance) #barre,#rideau:not(.lance) #pc{display:none}
 #src{position:fixed;left:0;right:0;bottom:calc(16px + var(--b));margin:0 auto;padding:0 20px;font-size:12px;line-height:1.5;color:#ffffff8c;text-align:center;max-width:760px}
 @media(max-width:760px),(max-height:500px){:root{--m:16px}#lieu{font-size:19px}#tps{font-size:15px;margin-top:4px}#vit{font-size:50px}#rap{font-size:24px;margin-left:12px}#plan{width:56px;height:112px}#cam span{display:none}#aide{bottom:calc(96px + var(--b));padding:0 20px}#src{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -33,8 +37,14 @@ button:focus-visible{outline:2px solid var(--encre);outline-offset:-3px}@media(h
 <div class="hud" id="bas"><span id="vit">0</span><small>km/h</small><span id="rap" aria-label="Rapport">2</span><div id="reg"><i></i></div></div>
 <svg class="hud" id="plan" aria-hidden="true"><path/><circle r="4.2"/></svg>
 <p class="hud" id="aide">Glisse pour déplacer le drone, il reprend son vol tout seul.</p>
-<div id="rideau"><h1>Circuit des 24 Heures du Mans</h1><div id="barre"><i></i></div><div id="pc" role="status">0 %</div><p id="src">Tracé © contributeurs OpenStreetMap. Photos aériennes, relief et arbres : IGN, LiDAR HD. Son : « porsche 911 carrera s autobahn » par mrpeet, Freesound, CC BY-NC 4.0. Pilote d’après MakeHuman. Ciel et rameaux de pin : Poly Haven (CC0). Herbe, terre, gravier, enrobé et feuilles : ambientCG (CC0).</p></div>
+<div id="rideau"><h1>Circuit des 24 Heures du Mans</h1><div id="choix"><p id="q">Quelle version de la voiture ?</p><div role="group" aria-labelledby="q"><button data-v="donnees/base_leger.bin?8ee01802" data-poids="0">Léger</button><button data-v="donnees/base_moyen.bin?687335cf" data-poids="7126514">Moyen</button><button data-v="donnees/base_complet.bin?356e815a" data-poids="14292549">Complet</button></div><small hidden>Sur téléphone, seule la version Léger est disponible.</small></div><div id="barre"><i></i></div><div id="pc" role="status">0 %</div><p id="src">Tracé © contributeurs OpenStreetMap. Photos aériennes, relief et arbres : IGN, LiDAR HD. Son : « porsche 911 carrera s autobahn » par mrpeet, Freesound, CC BY-NC 4.0. Pilote d’après MakeHuman. Ciel et rameaux de pin : Poly Haven (CC0). Herbe, terre, gravier, enrobé et feuilles : ambientCG (CC0).</p></div>
 <div id="cmd"><button id="cam" title="Changer de vue (C)"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="9.5" width="7" height="5" rx="1.6"/><path d="M8.5 10.5 5 7.5M15.5 10.5 19 7.5M8.5 13.5 5 16.5M15.5 13.5l3.500 3M2.500 7.500h5M16.500 7.500h5M2.500 16.500h5M16.500 16.500h5"/></svg><span>Drone libre</span></button><button id="son" title="Son (M)" aria-label="Son" aria-pressed="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="oui" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="non" d="m16 9.500 5 5M21 9.500l-5 5"/></svg></button><button id="fin" title="Quitter la piste (Échap)" aria-label="Quitter la piste"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <audio preload="auto" crossorigin="anonymous"></audio>
-<script src="lemans/lemans.js?9498c5e2"></script>
+<script>
+{const c=document.getElementById('choix'),b=[...c.querySelectorAll('button')];
+const h=new URLSearchParams(location.hash.slice(1)),tel=h.get('q')?h.get('q')==='0':matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;
+if(tel){b.slice(1).forEach(x=>x.disabled=true);c.querySelector('small').hidden=false}
+b.forEach(x=>x.onclick=()=>{document.getElementById('vue').dataset.voiture=x.dataset.v;window.POIDS=+x.dataset.poids;c.hidden=true;document.getElementById('rideau').classList.add('lance');
+const s=document.createElement('script');s.src='lemans/lemans.js?b56a633a';document.body.append(s)})}
+</script>
 </body></html>
