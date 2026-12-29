@@ -44,7 +44,7 @@ button:focus-visible{outline:2px solid var(--encre);outline-offset:-3px}@media(h
 {const c=document.getElementById('choix'),b=[...c.querySelectorAll('button')];
 const h=new URLSearchParams(location.hash.slice(1)),tel=h.get('q')?h.get('q')==='0':matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;
 if(tel){b.slice(1).forEach(x=>x.disabled=true);c.querySelector('small').hidden=false}
-b.forEach(x=>x.onclick=()=>{document.getElementById('vue').dataset.voiture=x.dataset.v;window.POIDS=+x.dataset.poids;c.hidden=true;document.getElementById('rideau').classList.add('lance');
-const s=document.createElement('script');s.src='lemans/lemans.js?b56a633a';document.body.append(s)})}
+b.forEach(x=>x.onclick=()=>{document.getElementById('vue').dataset.voiture=x.dataset.v;window.POIDS=+x.dataset.poids;window.PLEIN=window.POIDS>0;c.hidden=true;document.getElementById('rideau').classList.add('lance');
+const s=document.createElement('script');s.src='lemans/lemans.js?0be632f8';document.body.append(s)})}
 </script>
 </body></html>
